@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLANTS! — Garden Manager</title>
+<style>
+:root{color-scheme:light;--ink:#233c32;--muted:#65796c;--green:#286344;--pale:#e6eee6;--paper:#fff;--border:#dce4dc;--bg:#f3f5ef;--danger:#a33c35}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--border);border-radius:7px;background:white;color:var(--ink);padding:8px 12px;font-weight:600;white-space:nowrap}button:hover:not(:disabled){border-color:var(--green);background:#edf5eb}button:disabled{opacity:.42;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover:not(:disabled){background:#164c30;color:white}.danger{color:var(--danger)}input,select{min-width:0;max-width:100%;border:1px solid #cbd8cb;border-radius:6px;background:white;color:var(--ink);padding:8px}input:focus,select:focus,button:focus-visible{outline:2px solid #7da887;outline-offset:2px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 26px;border-bottom:1px solid var(--border);background:#fff}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.7px;line-height:1.05;color:var(--green)}h2{font-size:17px;letter-spacing:-.25px}h3{font-size:13px}small,.muted{color:var(--muted);font-size:12px}.actions,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.shell{max-width:1480px;margin:auto;padding:22px 26px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}.stat,.panel{background:var(--paper);border:1px solid var(--border);border-radius:11px}.stat{padding:12px 16px}.stat b{display:block;font-size:23px;line-height:1.2;margin-top:4px}.main{display:grid;grid-template-columns:220px minmax(400px,1fr) 300px;gap:14px;align-items:start}.panel{padding:16px}.sidebar{display:grid;gap:10px}.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-height:480px;overflow:auto}.page{padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:500}.page small{font-size:10px}.page.active{background:var(--green);color:white;border-color:var(--green)}.page.active small{color:#d7ebd9}.page.filled:not(.active){background:#eaf1e6}.garden{min-width:0}.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:14px 0}.cell{min-width:0;min-height:94px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:5px 3px;border:1px solid #dce6d9;background:#f7f9f4;white-space:normal;position:relative;text-align:center;overflow:hidden;gap:3px}.cell.occupied{background:#e9f1e4;border-color:#c7dac3}.cell.selected{outline:2px solid #2d7550;outline-offset:1px;background:#dcebd6}.cell .coord{position:absolute;font-size:9px;top:4px;left:5px;color:#75857b;font-weight:400}.cell .plantname{font-size:11px;line-height:1.12;overflow-wrap:anywhere;max-width:100%}.cell .id{font-size:18px;font-weight:750;letter-spacing:-.4px}.cell .stage{font-size:10px;color:#597660;font-weight:400}.cell .empty{font-size:21px;font-weight:300;color:#a7baaa}.inspector{display:grid;gap:14px}.section{display:grid;gap:9px;border-top:1px solid var(--border);padding-top:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{display:grid;gap:4px;font-size:12px;font-weight:600}.field.full{grid-column:1/-1}.field input,.field select{width:100%;font-weight:400}.details{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:12px}.details span:nth-child(odd){color:var(--muted)}.details span:nth-child(even){text-align:right;overflow-wrap:anywhere}.bottom{margin-top:14px}.inventory{max-height:330px;overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px;border-bottom:1px solid #e6ece6}th{color:var(--muted);font-size:12px;position:sticky;top:0;background:white}td:last-child,th:last-child{text-align:right}.status{min-height:32px;padding:8px 12px;border-radius:6px;background:#e9f0e6;margin-bottom:14px;overflow-wrap:anywhere}.status.error{background:#f8e5e2;color:#8b3027}.notice{padding:8px 10px;border-radius:7px;background:#f1f5ed;color:#486650;font-size:12px}.file{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.tag{padding:4px 8px;border-radius:4px;background:#edf1e9;color:#596f60;font-size:11px}.empty-state{text-align:center;padding:34px 12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:1100px){.main{grid-template-columns:170px minmax(320px,1fr)}.inspector{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.inspector>h2{grid-column:1/-1}.cell{min-height:80px}}@media(max-width:700px){header{padding:12px;align-items:flex-start;flex-direction:column}.shell{padding:12px}.main{display:flex;flex-direction:column}.main>*{width:100%}.pages{grid-template-columns:repeat(8,1fr);max-height:170px}.stats{grid-template-columns:repeat(2,1fr)}.grid{gap:3px}.cell{min-height:66px}.cell .id{font-size:13px}.cell .plantname{font-size:9px}.cell .coord{display:none}.cell .stage{font-size:9px}.panel{padding:10px}.inspector{display:grid;grid-template-columns:1fr}.actions button{font-size:12px;padding:7px 9px}}
+#pageTools button{width:100%;white-space:normal;text-align:left}#pageTools select{width:100%}#pageTools small{line-height:1.35}
+.collection-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.collection-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;cursor:pointer}.collection-toggle input{accent-color:var(--green);margin:0;width:16px;height:16px}.collection-summary{font-size:12px;color:var(--muted);line-height:1.4}.inventory tr.owned{cursor:pointer}.inventory tr.owned:hover{background:#edf5eb}.inventory tr.missing td:nth-child(3){color:#a36b16;font-weight:600}.inventory td.empty-state{text-align:center}.inventory{margin-top:0}
+</style></head><body>
+<header><div><h1>PLANTS!</h1><small>Zen Garden Manager · v0.3</small></div><div class="actions"><input type="file" id="file" accept=".json,application/json" hidden><button id="open" class="primary">Open garden JSON</button><button id="backup" disabled>Original backup</button><button id="export" disabled>Export garden JSON</button></div></header>
+<main class="shell"><div id="status" class="status" role="status" aria-live="polite">Open your GardenUnifiedData.json to begin. All editing happens locally.</div>
+<div class="stats"><div class="stat"><small>Plants</small><b id="total">—</b></div><div class="stat"><small>Unique IDs</small><b id="unique">—</b></div><div class="stat"><small>Fully grown</small><b id="mature">—</b></div><div class="stat"><small>Free slots</small><b id="free">—</b></div></div>
+<div class="main"><aside class="panel sidebar"><h2>Pages</h2><div class="line spread"><span class="muted">Page IDs start at 0</span></div><div class="pages" id="pages"></div><div id="filename" class="file">No save loaded</div>
+<div class="section" id="pageTools">
+  <h3>Page management</h3>
+  <button id="insertPage" disabled>Insert empty page after</button>
+  <small id="insertHint">Open a garden to manage pages.</small>
+  <label class="field">Destination page<select id="pageDestination" disabled aria-label="Destination page"></select></label>
+  <button id="movePage" disabled>Move page to destination</button>
+  <button id="swapPages" disabled>Swap with destination</button>
+  <button id="removePage" disabled>Remove empty page</button>
+  <small id="pageHint">Move shifts intervening pages; swap exchanges only two. Remove closes an empty gap. Capacity stays unchanged.</small>
+</div></aside>
+<section class="panel garden"><div class="line spread"><h2 id="pageTitle">Garden</h2><div class="line"><button id="prev" disabled aria-label="Previous page">‹</button><button id="next" disabled aria-label="Next page">›</button><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></div></div>
+<div class="line spread" style="margin-top:8px"><span id="occupancy" class="muted">4 rows × 8 columns</span><span id="dirty" class="tag">No file</span></div><div id="grid" class="grid"></div><p id="hint" class="notice">Select a slot to inspect a plant or choose the starting position for new plants.</p>
+<div class="bottom section"><div class="line spread"><h2>Collection</h2><input id="search" placeholder="Search ID or name" aria-label="Search collection"></div><div class="collection-tools"><label class="collection-toggle"><input type="checkbox" id="uncollectedOnly" disabled> Show uncollected plants</label><span id="collectionSummary" class="collection-summary" aria-live="polite">Open a garden to compare your collection.</span></div><div class="inventory"><table><thead><tr><th>Plant ID</th><th>Name</th><th>Count</th><th>Mature</th><th>Pages</th></tr></thead><tbody id="inventory"></tbody></table></div></div></section>
+<aside class="panel inspector"><h2>Garden tools</h2><div class="section" style="border:0;padding-top:0"><h3>Selected slot</h3><div id="selected" class="muted">Select a slot.</div><div id="detail" class="details"></div><div class="line"><button id="move" disabled>Move / swap</button><button id="delete" class="danger" disabled>Remove</button></div></div>
+<div class="section"><h3>Synthesize plants</h3><label class="field full">Plant IDs (comma separated)<input id="ids" placeholder="0, 27, 239" value="0"></label><div class="fields"><label class="field">Quantity per ID<input id="qty" type="number" min="1" max="2048" value="1"></label><label class="field">Growth stage<select id="stage"><option value="0">0 · Seedling</option><option value="1">1 · Young</option><option value="2">2 · Mature</option></select></label></div><label class="field">Placement<select id="placement"><option value="slot">Start at selected slot</option><option value="page">First empty slot on page</option><option value="across">Current and later pages</option></select></label><button id="add" class="primary" disabled>Add plants</button><small>Unknown IDs may cause game errors. Export a backup before testing them. Mature / young plants use a care template when available.</small></div>
+<div class="section"><h3>Plant name catalog</h3><div class="fields"><label class="field">ID<input id="nameId" type="number" min="0" max="2147483647" placeholder="27"></label><label class="field">Name<input id="nameValue" placeholder="Flower Pot" maxlength="100"></label></div><button id="saveName">Save name</button><div class="line"><button id="catalogOut">Export names</button><button id="catalogIn">Import names</button><input type="file" id="catalogFile" accept=".json" hidden></div><small>Names are separate from the game save and stored in this browser when supported.</small></div></aside>
+</div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), fields=["thePlantRow","thePlantColumn","thePlantType","growStage","waterLevel","love","nextTime","needTool","page"], key=(p,r,c)=>p+":"+r+":"+c, locationKey=p=>key(p.page,p.thePlantRow,p.thePlantColumn);
+const clone=x=>JSON.parse(JSON.stringify(x)), int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+function validate(d){if(!d||typeof d!=="object"||Array.isArray(d)||!int(d.totalPages,1,4096)||!Array.isArray(d.allPlants))throw Error("Not a supported unified garden file (requires totalPages and allPlants).");const occupied=new Set();for(const [i,p] of d.allPlants.entries()){if(!p||typeof p!=="object"||!fields.every(f=>Number.isSafeInteger(p[f])))throw Error("Plant "+(i+1)+" has missing or invalid numeric fields.");if(!int(p.page,0,d.totalPages-1)||!int(p.thePlantRow,0,3)||!int(p.thePlantColumn,0,7)||!int(p.thePlantType,0,2147483647)||!int(p.growStage,0,2))throw Error("Plant "+(i+1)+" has an invalid coordinate, ID or growth stage.");let k=locationKey(p);if(occupied.has(k))throw Error("Overlapping plants at "+k+".");occupied.add(k);}return d}
+function slots(d,page,selected,mode){const used=new Set(d.allPlants.map(locationKey)), result=[];let start=mode==="slot"?selected.r*8+selected.c:0;for(let p=page;p<(mode==="across"?d.totalPages:page+1);p++){for(let n=p===page?start:0;n<32;n++){let r=Math.floor(n/8),c=n%8;if(!used.has(key(p,r,c)))result.push({page:p,thePlantRow:r,thePlantColumn:c});}}return result}
+function newPlant(d,id,stage,loc){let t=d.allPlants.filter(p=>p.growStage===stage&&p.needTool===1&&p.waterLevel===0&&p.love===0).sort((a,b)=>b.nextTime-a.nextTime)[0];return {thePlantRow:loc.thePlantRow,thePlantColumn:loc.thePlantColumn,thePlantType:id,growStage:stage,waterLevel:0,love:0,nextTime:stage===0?0:(t?.nextTime??0),needTool:1,page:loc.page}}
+function addPlants(d,ids,qty,stage,page,selected,mode){if(!Array.isArray(ids)||!ids.length||!ids.every(x=>int(x,0,2147483647))||!int(qty,1,2048)||!int(stage,0,2))throw Error("Enter valid IDs, quantity, and stage.");if(mode==="slot"&&!selected)throw Error("Select an empty starting slot first.");if(mode==="slot"&&d.allPlants.some(p=>locationKey(p)===key(page,selected.r,selected.c)))throw Error("Starting slot is occupied.");let dest=slots(d,page,selected,mode),n=ids.length*qty;if(n>dest.length)throw Error("Need "+n+" empty slots, but only "+dest.length+" are available for this placement.");let next=clone(d),i=0;for(const id of ids)for(let j=0;j<qty;j++)next.allPlants.push(newPlant(d,id,stage,dest[i++]));return validate(next)}
+function relocate(d,from,to){let next=clone(d),a=next.allPlants.find(p=>locationKey(p)===key(from.page,from.r,from.c));if(!a)throw Error("Source plant not found.");let b=next.allPlants.find(p=>locationKey(p)===key(to.page,to.r,to.c));if(b&&b!==a)Object.assign(b,{page:from.page,thePlantRow:from.r,thePlantColumn:from.c});Object.assign(a,{page:to.page,thePlantRow:to.r,thePlantColumn:to.c});return validate(next)}
+// Page operations only change the page field. The original garden and record order remain intact.
+function nextEmptyPage(d,after,occupied=new Set(d.allPlants.map(p=>p.page))){
+  for(let i=after+1;i<d.totalPages;i++)if(!occupied.has(i))return i;
+  return -1;
+}
+function pageOperation(d,operation,from,to){
+  if(!int(from,0,d.totalPages-1))throw Error("Invalid source page.");
+  const occupied=new Set(d.allPlants.map(p=>p.page));
+  let mapPage=p=>p, target=from, msg="";
+  if(operation==="insert"){
+    const gap=nextEmptyPage(d,from,occupied);
+    if(gap<0)throw Error("No empty page after page "+from+".");
+    target=from+1;
+    mapPage=p=>p>from&&p<gap?p+1:p;
+    msg=gap===target?"Page "+target+" is already empty.":"Inserted empty page "+target+"; shifted pages "+target+"–"+(gap-1)+" forward.";
+  }else if(operation==="remove"){
+    if(occupied.has(from))throw Error("Only a completely empty page can be removed.");
+    mapPage=p=>p>from?p-1:p;
+    msg="Closed empty page "+from+"; later pages shifted left. Capacity unchanged.";
+  }else if(operation==="move"||operation==="swap"){
+    if(!int(to,0,d.totalPages-1)||to===from)throw Error("Choose a different destination page.");
+    target=to;
+    if(operation==="swap"){
+      mapPage=p=>p===from?to:p===to?from:p;
+      msg="Swapped pages "+from+" and "+to+".";
+    }else{
+      mapPage=p=>p===from?to:from<to&&p>from&&p<=to?p-1:from>to&&p>=to&&p<from?p+1:p;
+      msg="Moved page "+from+" to "+to+"; intervening pages shifted.";
+    }
+  }else throw Error("Unknown page operation.");
+  const next=clone(d);
+  let changed=false;
+  for(const p of next.allPlants){const dest=mapPage(p.page);if(dest!==p.page){p.page=dest;changed=true;}}
+  return {next:validate(next),target,changed,msg};
+}
+function executePageOperation(operation){
+  if(!data||moving)throw Error("Finish or cancel the current plant move first.");
+  const result=pageOperation(data,operation,page,Number($("pageDestination").value));
+  page=result.target;selected=null;
+  if(result.changed)commit(result.next,result.msg);
+  else{render();status(operation==="insert"?result.msg:"No plant positions changed.");}
+}
+function renderPageTools(loaded,byPage){
+  const dest=$("pageDestination"),old=Number(dest.value);
+  dest.replaceChildren();
+  if(loaded)for(let n=0;n<data.totalPages;n++){
+    if(n===page)continue;
+    const option=element("option","","Page "+n+" · "+(byPage.get(n)||0)+"/32");option.value=String(n);dest.append(option);
+  }
+  const valid=loaded&&data.totalPages>1;
+  if(valid)dest.value=String(int(old,0,data.totalPages-1)&&old!==page?old:page<data.totalPages-1?page+1:page-1);
+  const blocked=!loaded||!!moving;
+  const gap=loaded?nextEmptyPage(data,page,byPage):-1;
+  $("insertPage").disabled=blocked||gap<0;
+  $("insertHint").textContent=!loaded?"Open a garden to manage pages.":moving?"Finish the current plant move.":gap<0?"No empty page available after this page.":gap===page+1?"Next page is already empty.":("Nearest empty page: "+gap+". Shift "+(gap-page-1)+" page(s).");
+  dest.disabled=blocked||!valid;
+  $("movePage").disabled=blocked||!valid;
+  $("swapPages").disabled=blocked||!valid;
+  const later=loaded&&[...byPage.keys()].some(n=>n>page);
+  $("removePage").disabled=blocked||byPage.has(page)||!later;
+  $("removePage").title=byPage.has(page)?"Only empty pages can be removed.":!later?"No occupied pages after this one.":"Close this empty gap without deleting plants.";
+}
+const seedNames={"0":"Peashooter","1":"Sunflower","27":"Flower Pot","239":"Gravebuster","256":"Gift Box","1184":"Sunpot"};
+let names={...seedNames};try{const saved=JSON.parse(localStorage.getItem("plants-catalog-v1")||"{}");for(const [k,v] of Object.entries(saved))if(/^\d+$/.test(k)&&typeof v==="string")names[k]=v}catch{}
+let data=null,originalText="",originalName="",page=0,selected=null,moving=null,history=[],future=[],exported=null;
+function status(msg,bad=false){$("status").textContent=msg;$("status").classList.toggle("error",bad)}
+function run(fn){try{fn()}catch(e){status(e.message,true)}}
+function element(tag,cls,txt){let x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+function current(){return data&&selected?data.allPlants.find(p=>p.page===page&&p.thePlantRow===selected.r&&p.thePlantColumn===selected.c):null}
+function commit(next,msg){history.push(data);if(history.length>100)history.shift();future=[];data=next;render();status(msg)}
+function navigate(p){page=p;selected=null;render()}
+function selectSlot(r,c){if(moving){let from=moving;moving=null;let to={page,r,c};selected={r,c};if(key(from.page,from.r,from.c)===key(page,r,c)){render();status("Move canceled.");return}commit(relocate(data,from,to),"Plant relocated; occupied destination was swapped if necessary.");return}selected={r,c};if(current()){$("nameId").value=current().thePlantType;$("nameValue").value=names[current().thePlantType]||""}render()}
+function render(){
+let loaded=!!data;for(let i of ["backup","export","add"])$(i).disabled=!loaded;$("undo").disabled=!history.length;$("redo").disabled=!future.length;$("prev").disabled=!loaded||page===0;$("next").disabled=!loaded||page===data.totalPages-1;$("dirty").textContent=!loaded?"No file":JSON.stringify(data)===exported?"No unsaved changes":"Modified";$("filename").textContent=loaded?originalName:"No save loaded";
+let list=loaded?data.allPlants:[], counts=new Map(), occ=new Map(), byPage=new Map();for(let p of list){occ.set(locationKey(p),p);byPage.set(p.page,(byPage.get(p.page)||0)+1);let x=counts.get(p.thePlantType)||{count:0,mature:0,pages:new Set()};x.count++;x.mature+=p.growStage===2?1:0;x.pages.add(p.page);counts.set(p.thePlantType,x)}
+renderPageTools(loaded,byPage);
+$("total").textContent=loaded?list.length:"—";$("unique").textContent=loaded?counts.size:"—";$("mature").textContent=loaded?list.filter(p=>p.growStage===2).length:"—";$("free").textContent=loaded?data.totalPages*32-list.length:"—";
+$("pages").replaceChildren();if(loaded)for(let n=0;n<data.totalPages;n++){let b=element("button","page"+(n===page?" active":byPage.has(n)?" filled":""));b.append(element("span","",n),element("small","",(byPage.get(n)||0)+"/32"));b.title="Page ID "+n;b.onclick=()=>navigate(n);$("pages").append(b)}
+$("pageTitle").textContent=loaded?"Page "+page+(page===0?" · Nursery":""):"Garden";$("occupancy").textContent=loaded?(byPage.get(page)||0)+"/32 slots occupied":"4 rows × 8 columns";
+$("grid").replaceChildren();for(let r=0;r<4;r++)for(let c=0;c<8;c++){let p=occ.get(key(page,r,c)),b=element("button","cell"+(p?" occupied":"")+(selected?.r===r&&selected?.c===c?" selected":""));b.disabled=!loaded;b.append(element("span","coord",(r)+","+(c)));if(p){b.append(element("span","id","#"+p.thePlantType),element("span","plantname",names[p.thePlantType]||"Unknown"),element("span","stage",["Seedling","Young","Mature"][p.growStage]));b.title=(names[p.thePlantType]||"Plant "+p.thePlantType)+" · stage "+p.growStage+" · love "+p.love}else b.append(element("span","empty","+"));b.setAttribute("aria-label","Row "+r+" column "+c+(p?", plant "+p.thePlantType:", empty"));b.onclick=()=>run(()=>selectSlot(r,c));$("grid").append(b)}
+let p=current();$("selected").textContent=selected?"Page "+page+" · Row "+selected.r+" · Column "+selected.c+(p?" · "+(names[p.thePlantType]||"ID "+p.thePlantType):" · Empty"):"Select a slot.";$("detail").replaceChildren();if(p)for(let f of ["thePlantType","growStage","love","waterLevel","needTool","nextTime"]){$("detail").append(element("span","",f),element("span","",p[f]))}
+$("move").disabled=!p&&!moving;$("move").textContent=moving?"Cancel move":"Move / swap";$("delete").disabled=!p||!!moving;$("add").disabled=!loaded||!!moving;$("hint").textContent=moving?"Moving plant from page "+moving.page+", row "+moving.r+", column "+moving.c+". Navigate to any page and click the destination (occupied slots swap).":"Select a slot to inspect a plant or choose the starting position for new plants.";
+renderCollection(loaded,list,counts);
+}
+// Compare the registered catalog to all pages; any growth stage counts as collected.
+function renderCollection(loaded,list,counts){
+  const table=$("inventory"),toggle=$("uncollectedOnly");
+  table.replaceChildren();toggle.disabled=!loaded;
+  const registered=[...new Set(Object.keys(names).filter(k=>/^\d+$/.test(k)&&int(Number(k),0,2147483647)&&typeof names[k]==="string"&&names[k].trim()).map(Number))];
+  const missing=registered.filter(id=>!counts.has(id));
+  const onlyMissing=!!toggle.checked;
+  const q=$("search").value.trim().toLowerCase();
+  const ids=loaded?(onlyMissing?missing:[...counts.keys()]):[];
+  const visible=ids.filter(id=>!q||String(id).includes(q)||(names[id]||"").toLowerCase().includes(q)).sort((a,b)=>a-b);
+  $("collectionSummary").textContent=!loaded?"Open a garden to compare your collection.":(registered.length-missing.length)+" / "+registered.length+" registered types collected · "+missing.length+" uncollected"+(q?" · "+visible.length+" matches":"");
+  for(const id of visible){
+    const x=counts.get(id),tr=element("tr",x?"owned":"missing");
+    for(const v of [id,names[id]||"—",x?.count??0,x?.mature??0,x?[...x.pages].sort((a,b)=>a-b).join(", "):"—"])tr.append(element("td","",v));
+    if(x)tr.onclick=()=>{const p=list.find(p=>p.thePlantType===id);page=p.page;selectSlot(p.thePlantRow,p.thePlantColumn)};
+    table.append(tr);
+  }
+  if(!visible.length){
+    const tr=element("tr"),td=element("td","empty-state",!loaded?"Open a garden JSON to view your collection.":q?"No matching plants.":onlyMissing?"All registered plant types are collected.":"No plants in this garden.");
+    td.colSpan=5;tr.append(td);table.append(tr);
+  }
+}
+function download(contents,name){let url=URL.createObjectURL(new Blob([contents],{type:"application/json"})),a=element("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function loadFile(file){let raw=await file.text(),parsed=validate(JSON.parse(raw.replace(/^\uFEFF/,"")));if(data&&JSON.stringify(data)!==exported&&!confirm("Discard unsaved changes and open a different file?"))return;originalText=raw;originalName=file.name;data=parsed;exported=JSON.stringify(data);page=0;selected=moving=null;history=[];future=[];render();status("Loaded "+file.name+" · "+data.allPlants.length+" plants. Original file remains untouched.")}
+$("open").onclick=()=>$("file").click();$("file").onchange=async e=>{try{if(e.target.files[0])await loadFile(e.target.files[0])}catch(err){status(err.message,true)}finally{e.target.value=""}};
+$("backup").onclick=()=>download(originalText,"GardenUnifiedData.original.json");$("export").onclick=()=>run(()=>{validate(data);download(JSON.stringify(data,null,4)+"\n","GardenUnifiedData.json");exported=JSON.stringify(data);render();status("Exported a working copy. Close the game and back up its file before replacing it.")});
+for(const [id,op] of [["insertPage","insert"],["movePage","move"],["swapPages","swap"],["removePage","remove"]])$(id).onclick=()=>run(()=>executePageOperation(op));
+$("prev").onclick=()=>navigate(page-1);$("next").onclick=()=>navigate(page+1);$("search").oninput=render;$("uncollectedOnly").onchange=render;
+$("undo").onclick=()=>{if(history.length){future.push(data);data=history.pop();moving=null;render();status("Undid last garden edit.")}};$("redo").onclick=()=>{if(future.length){history.push(data);data=future.pop();moving=null;render();status("Redid last garden edit.")}};
+$("move").onclick=()=>{if(moving){moving=null;render();status("Move canceled.");return}if(current()){moving={page,...selected};render();status("Select destination slot.")}};
+$("delete").onclick=()=>run(()=>{let p=current();if(p&&confirm("Remove plant #"+p.thePlantType+"? You can undo this.")){let next=clone(data);next.allPlants=next.allPlants.filter(x=>locationKey(x)!==locationKey(p));commit(validate(next),"Removed plant #"+p.thePlantType+".")}});
+$("add").onclick=()=>run(()=>{let parts=$("ids").value.split(",").map(x=>x.trim());if(parts.some(x=>!/^\d+$/.test(x)))throw Error("Enter comma-separated non-negative integer IDs.");let ids=[...new Set(parts.map(Number))],qty=Number($("qty").value),stage=Number($("stage").value);let next=addPlants(data,ids,qty,stage,page,selected,$("placement").value);let count=next.allPlants.length-data.allPlants.length;commit(next,"Synthesized "+count+" plant"+(count===1?"":"s")+" at stage "+stage+".")});
+function saveNames(){try{localStorage.setItem("plants-catalog-v1",JSON.stringify(names));return true}catch{return false}}
+$("saveName").onclick=()=>run(()=>{let raw=$("nameId").value,id=Number(raw),name=$("nameValue").value.trim();if(!/^\d+$/.test(raw)||!int(id,0,2147483647)||!name)throw Error("Enter a valid plant ID and a name.");names[id]=name;let saved=saveNames();render();status(saved?"Saved plant name.":"Name set for this session; export names to retain it.")});
+$("catalogOut").onclick=()=>download(JSON.stringify(names,null,2)+"\n","PlantCatalog.json");
+$("catalogIn").onclick=()=>$("catalogFile").click();$("catalogFile").onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let n=JSON.parse(await f.text());if(!n||typeof n!=="object"||Array.isArray(n)||Object.entries(n).some(([k,v])=>!/^\d+$/.test(k)||!int(Number(k),0,2147483647)||typeof v!=="string"||!v.trim()||v.length>100))throw Error("Invalid catalog. Expected an object mapping numeric IDs to names.");for(let [k,v] of Object.entries(n))names[Number(k)]=v;saveNames();render();status("Imported "+Object.keys(n).length+" plant names.")}catch(err){status(err.message,true)}finally{e.target.value=""}};
+window.addEventListener("beforeunload",e=>{if(data&&JSON.stringify(data)!==exported){e.preventDefault();e.returnValue=""}});
+render();
+</script></body></html>
